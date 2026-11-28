@@ -2777,6 +2777,16 @@
       "center_lon": 12.22246,
       "runs": [
         {
+          "file": "ravenna/2026-11-28_run_03.json",
+          "reg": "D-EEWY",
+          "date": "2026-11-28",
+          "time": "15:04",
+          "title": "Decollo #3",
+          "duration_sec": 60,
+          "heading_deg": 60,
+          "speed_kt": 66.6
+        },
+        {
           "file": "ravenna/2026-11-28_run_02.json",
           "reg": "D-EEWY",
           "date": "2026-11-28",
@@ -3210,5 +3220,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-11-28T14:44:42.028393+00:00"
+  "last_updated": "2026-11-28T15:04:07.458215+00:00"
 }
