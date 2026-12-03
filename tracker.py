@@ -212,7 +212,6 @@ def haversine_m(lat1, lon1, lat2, lon2):
     return 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
 def extract_load_num(title_str):
-    # Estrae il numero principale da "Decollo #4" oppure "Decollo #4_1" -> 4
     try:
         if "#" in title_str:
             part = title_str.split("#")[1].split()[0]
@@ -240,7 +239,6 @@ class AircraftDropzoneTracker:
         self.is_flying = False
         self.paused_sent = False
         
-        # Gestione salite (loads) e passaggi multipli (_1, _2)
         self.ready_for_new_load = True
         self.current_load_num = 0
         self.current_pass_num = 0
@@ -272,20 +270,17 @@ class AircraftDropzoneTracker:
     def process_point(self, lat, lon, track, alt_ft, speed_kt, feed_vrt):
         now = time.time()
 
-        # Se c'è stato un buco di segnale > 4 minuti (atterraggio/ripartenza), il prossimo lancio è una nuova salita
         if self.last_seen > 0 and (now - self.last_seen) > 240:
             self.ready_for_new_load = True
 
         self.last_seen = now
 
-        # 0. Scarto pacchetti radar duplicati/congelati (< 1 metro di spostamento)
         if self.last_point and abs(lat - self.last_point["lat"]) < 0.00001 and abs(lon - self.last_point["lon"]) < 0.00001:
             return
 
         alt_m = int(alt_ft * 0.3048)
         dist_dz = haversine_m(lat, lon, self.center_lat, self.center_lon)
 
-        # Se l'aereo è sceso sotto quota di lancio, la prossima risalita sarà un nuovo decollo
         if alt_m < (self.min_alt_m - 400):
             self.ready_for_new_load = True
 
@@ -306,7 +301,6 @@ class AircraftDropzoneTracker:
             "dist_dz": dist_dz
         }
 
-        # 1. ALERT TELEGRAM: Decollo (scatta ad OGNI rotazione)
         if alt_m > 350 and v_rate_fpm > 400 and not self.is_flying:
             self.is_flying = True
             self.paused_sent = False
@@ -317,11 +311,9 @@ class AircraftDropzoneTracker:
             broadcast_telegram(self.dz_id, msg)
             broadcast_telegram(self.reg, msg)
 
-        # 2. Reset atterraggio (quota bassa post-discesa, pronto per il prossimo decollo)
         if self.is_flying and self.state == "IDLE" and alt_m < 400 and v_rate_fpm < 300:
             self.is_flying = False
 
-        # 3. Riconoscimento Run-In (entro 2.5 km dal centro dropzone)
         if self.state == "IDLE":
             if dist_dz <= 2500 and (now - self.last_pass_end_time) > 25:
                 if alt_m >= self.min_alt_m and -1000 < v_rate_fpm < 800 and turn_rate < 4.5 and self.min_spd_kt <= speed_kt <= self.max_spd_kt:
@@ -334,7 +326,6 @@ class AircraftDropzoneTracker:
             if alt_m > self.max_alt_m:
                 self.max_alt_m = alt_m
 
-            # Filtro spike altimetrici / spirali di salita
             if alt_m > (self.buffer[0]["alt_m"] + 120):
                 self.reset()
                 self.last_point = point
@@ -348,7 +339,6 @@ class AircraftDropzoneTracker:
                     self.last_point = point
                     return
 
-            # Rilevamento virata di allontanamento / riattaccata (go-around)
             ref_hdg = circular_mean_heading([p["track"] for p in self.buffer[:min(4, len(self.buffer))]])
             hdg_dev = angle_diff_deg(track, ref_hdg)
             if len(self.buffer) >= 3 and hdg_dev > 48:
@@ -366,7 +356,6 @@ class AircraftDropzoneTracker:
             if is_dive or dist_dz > 2500 or is_turning_away:
                 self.finalize_run()
                 self.reset()
-                # Se la virata ha appena allineato l'aereo per un secondo passaggio dentro la zona, avvia subito il nuovo buffer
                 if is_turning_away and not is_dive and dist_dz <= 2500 and (now - self.last_pass_end_time) > 25:
                     if alt_m >= self.min_alt_m and -1000 < v_rate_fpm < 800 and self.min_spd_kt <= speed_kt <= self.max_spd_kt:
                         self.state = "RUN_IN"
@@ -406,7 +395,6 @@ class AircraftDropzoneTracker:
         duration = int(run_pts[-1]["time"] - run_pts[0]["time"])
         if duration < 15: return
 
-        # Controllo anti-spirale in salita
         total_dt = run_pts[-1]["time"] - run_pts[0]["time"]
         if total_dt > 0:
             overall_vs = ((run_pts[-1]["alt_ft"] - run_pts[0]["alt_ft"]) / total_dt) * 60.0
@@ -416,7 +404,6 @@ class AircraftDropzoneTracker:
         avg_speed = round(sum(p["speed_kt"] for p in run_pts) / len(run_pts), 1)
         min_dist_dz = min(p["dist_dz"] for p in run_pts)
 
-        # Verifica che la run passi effettivamente sopra/vicino al campo (entro 1.25 km, o 1.55 km se lento controvento)
         max_allowed_dist = 1550 if avg_speed < 85 else 1250
         if min_dist_dz > max_allowed_dist:
             return
@@ -442,13 +429,11 @@ class AircraftDropzoneTracker:
             title_label = f"Decollo #{self.current_load_num}"
             f_name = f"{d_str}_run_{self.current_load_num:02d}.json"
         else:
-            # Secondo (o successivo) passaggio della stessa salita in quota!
             if self.current_load_num == 0:
                 existing_loads = [extract_load_num(r.get("title", "")) for r in today_runs]
                 self.current_load_num = max(existing_loads, default=1)
             self.current_pass_num += 1
 
-            # Se questo è il 2° passaggio, rinomina il precedente da #N a #N_1
             if self.current_pass_num == 2:
                 upgrade_first_pass_to_split(self.dz_id, d_str, self.current_load_num)
 
@@ -537,6 +522,35 @@ def push_to_github(msg):
     except Exception as e:
         print(f"Errore push GitHub: {e}")
 
+def fetch_unfiltered_adsb_by_hex(hex_list):
+    """Interroga la rete ADS-B comunitaria non filtrata (adsb.lol) per gli aerei con codice HEX."""
+    if not hex_list:
+        return {}
+    found = {}
+    try:
+        joined = ",".join(h.lower() for h in hex_list)
+        url = f"https://api.adsb.lol/v2/hex/{joined}"
+        r = requests.get(url, headers={"User-Agent": "SkyTrack/1.0"}, timeout=4)
+        if r.status_code == 200:
+            for ac in r.json().get("ac", []):
+                h = str(ac.get("hex", "")).strip().upper()
+                lat, lon = ac.get("lat"), ac.get("lon")
+                alt_raw = ac.get("alt_baro")
+                if not h or lat is None or lon is None or alt_raw == "ground" or alt_raw is None:
+                    continue
+                found[h] = {
+                    "lat": float(lat),
+                    "lon": float(lon),
+                    "track": float(ac.get("track") or 0),
+                    "alt_ft": float(alt_raw),
+                    "speed_kt": float(ac.get("gs") or 0),
+                    "v_rate": float(ac.get("baro_rate") or ac.get("geom_rate") or 0),
+                    "seen": float(ac.get("seen") or 0)
+                }
+    except Exception:
+        pass
+    return found
+
 def main():
     threading.Thread(target=run_bot, daemon=True).start()
     
@@ -577,6 +591,16 @@ def main():
         else:
             daily_summary_sent = False
 
+        # Mappa HEX -> Reg dalla flotta
+        hex_to_reg = {
+            info.get("hex", "").strip().upper(): reg_key
+            for reg_key, info in fleet.items()
+            if info.get("hex")
+        }
+
+        seen_pairs_global = set()
+
+        # 1. Scansione primaria Flightradar24
         for dz in dropzones:
             dz_id = dz["id"]
             c_lat, c_lon = dz["center_lat"], dz["center_lon"]
@@ -585,35 +609,58 @@ def main():
                 r = requests.get(url, headers=HEADERS, timeout=5)
                 if r.status_code == 200:
                     feed = r.json()
-                    seen_regs_in_dz = set()
                     for k, val in feed.items():
-                        if k in ["full_count", "version"]: continue
+                        if k in ["full_count", "version"] or not isinstance(val, list): continue
                         
-                        raw_hex = str(val[0]).strip().upper() if len(val) > 0 else ""
-                        raw_reg = val[9].strip() if len(val) > 9 and val[9] else ""
+                        raw_hex_0 = str(val[0]).strip().upper() if len(val) > 0 and val[0] else ""
+                        raw_hex_14 = str(val[14]).strip().upper() if len(val) > 14 and val[14] else ""
+                        raw_reg = val[9].strip().upper() if len(val) > 9 and val[9] else ""
                         
                         matched_reg = None
                         if raw_reg in fleet:
                             matched_reg = raw_reg
-                        elif raw_hex:
-                            for reg_key, info in fleet.items():
-                                if info.get("hex", "").strip().upper() == raw_hex:
-                                    matched_reg = reg_key
-                                    break
+                        elif raw_hex_14 in hex_to_reg:
+                            matched_reg = hex_to_reg[raw_hex_14]
+                        elif raw_hex_0 in hex_to_reg:
+                            matched_reg = hex_to_reg[raw_hex_0]
 
                         if matched_reg:
-                            seen_regs_in_dz.add(matched_reg)
                             tracker_key = (dz_id, matched_reg)
+                            seen_pairs_global.add(tracker_key)
                             if tracker_key not in aircraft_trackers:
                                 aircraft_trackers[tracker_key] = AircraftDropzoneTracker(dz, matched_reg, fleet)
                             tracker = aircraft_trackers[tracker_key]
                             tracker.process_point(val[1], val[2], val[3] or 0, val[4] or 0, val[5] or 0, val[15] or 0)
-                    
-                    for (d_id, p_reg), tracker in list(aircraft_trackers.items()):
-                        if d_id == dz_id and p_reg not in seen_regs_in_dz:
-                            tracker.check_signal_timeout()
             except Exception:
                 pass
+
+        # 2. Fallback ADS-B non filtrato per velivoli con codice HEX non visti su FR24
+        missing_hexes = [
+            h for h, reg in hex_to_reg.items()
+            if not any(r == reg for (_, r) in seen_pairs_global)
+        ]
+        if missing_hexes:
+            adsb_data = fetch_unfiltered_adsb_by_hex(missing_hexes)
+            for h, ac in adsb_data.items():
+                if ac["seen"] > 15:
+                    continue
+                matched_reg = hex_to_reg.get(h)
+                if not matched_reg:
+                    continue
+                for dz in dropzones:
+                    dz_id = dz["id"]
+                    if haversine_m(ac["lat"], ac["lon"], dz["center_lat"], dz["center_lon"]) <= 28000:
+                        tracker_key = (dz_id, matched_reg)
+                        seen_pairs_global.add(tracker_key)
+                        if tracker_key not in aircraft_trackers:
+                            aircraft_trackers[tracker_key] = AircraftDropzoneTracker(dz, matched_reg, fleet)
+                        tracker = aircraft_trackers[tracker_key]
+                        tracker.process_point(ac["lat"], ac["lon"], ac["track"], ac["alt_ft"], ac["speed_kt"], ac["v_rate"])
+
+        # 3. Controllo timeout segnali
+        for tracker_key, tracker in list(aircraft_trackers.items()):
+            if tracker_key not in seen_pairs_global:
+                tracker.check_signal_timeout()
 
         time.sleep(6)
 
