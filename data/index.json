@@ -2157,12 +2157,342 @@
     {
       "id": "sicilia",
       "name": "SkyDive Sicilia",
-      "active_reg": "S5-CMA",
+      "active_reg": "F-GMEL",
       "model": "Pilatus PC-6",
-      "photo": "https://cdn.jetphotos.com/full/6/1449343_1779709735.jpg",
+      "photo": "https://cdn.jetphotos.com/640/6/860371_1788799727.jpg",
       "center_lat": 37.029638,
       "center_lon": 15.24415,
       "runs": [
+        {
+          "file": "sicilia/2026-11-29_run_16.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "15:29",
+          "title": "Decollo #16",
+          "duration_sec": 39,
+          "heading_deg": 39,
+          "speed_kt": 37.2
+        },
+        {
+          "file": "sicilia/2026-11-29_run_15.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "13:57",
+          "title": "Decollo #15",
+          "duration_sec": 56,
+          "heading_deg": 38,
+          "speed_kt": 36.6
+        },
+        {
+          "file": "sicilia/2026-11-29_run_14.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "13:37",
+          "title": "Decollo #14",
+          "duration_sec": 66,
+          "heading_deg": 29,
+          "speed_kt": 43.9
+        },
+        {
+          "file": "sicilia/2026-11-29_run_13.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "13:18",
+          "title": "Decollo #13",
+          "duration_sec": 47,
+          "heading_deg": 44,
+          "speed_kt": 44.9
+        },
+        {
+          "file": "sicilia/2026-11-29_run_12.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "12:27",
+          "title": "Decollo #12",
+          "duration_sec": 57,
+          "heading_deg": 26,
+          "speed_kt": 44.2
+        },
+        {
+          "file": "sicilia/2026-11-29_run_11.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "12:09",
+          "title": "Decollo #11",
+          "duration_sec": 66,
+          "heading_deg": 33,
+          "speed_kt": 41.2
+        },
+        {
+          "file": "sicilia/2026-11-29_run_10.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "11:48",
+          "title": "Decollo #10",
+          "duration_sec": 47,
+          "heading_deg": 25,
+          "speed_kt": 34.4
+        },
+        {
+          "file": "sicilia/2026-11-29_run_09.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "11:19",
+          "title": "Decollo #9",
+          "duration_sec": 52,
+          "heading_deg": 27,
+          "speed_kt": 46.4
+        },
+        {
+          "file": "sicilia/2026-11-29_run_08.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "11:02",
+          "title": "Decollo #8",
+          "duration_sec": 55,
+          "heading_deg": 352,
+          "speed_kt": 38.1
+        },
+        {
+          "file": "sicilia/2026-11-29_run_07.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "10:42",
+          "title": "Decollo #7",
+          "duration_sec": 56,
+          "heading_deg": 320,
+          "speed_kt": 54.0
+        },
+        {
+          "file": "sicilia/2026-11-29_run_06.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "10:27",
+          "title": "Decollo #6",
+          "duration_sec": 50,
+          "heading_deg": 353,
+          "speed_kt": 38.0
+        },
+        {
+          "file": "sicilia/2026-11-29_run_05.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "09:48",
+          "title": "Decollo #5",
+          "duration_sec": 62,
+          "heading_deg": 352,
+          "speed_kt": 39.5
+        },
+        {
+          "file": "sicilia/2026-11-29_run_04.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "09:29",
+          "title": "Decollo #4",
+          "duration_sec": 53,
+          "heading_deg": 350,
+          "speed_kt": 51.8
+        },
+        {
+          "file": "sicilia/2026-11-29_run_03_3.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "09:12",
+          "title": "Decollo #3_3",
+          "duration_sec": 70,
+          "heading_deg": 345,
+          "speed_kt": 47.5
+        },
+        {
+          "file": "sicilia/2026-11-29_run_03_2.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "09:11",
+          "title": "Decollo #3_2",
+          "duration_sec": 32,
+          "heading_deg": 341,
+          "speed_kt": 60.8
+        },
+        {
+          "file": "sicilia/2026-11-29_run_03_1.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "09:10",
+          "title": "Decollo #3_1",
+          "duration_sec": 26,
+          "heading_deg": 79,
+          "speed_kt": 90.6
+        },
+        {
+          "file": "sicilia/2026-11-29_run_02.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "08:27",
+          "title": "Decollo #2",
+          "duration_sec": 69,
+          "heading_deg": 347,
+          "speed_kt": 45.5
+        },
+        {
+          "file": "sicilia/2026-11-29_run_01.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-29",
+          "time": "08:10",
+          "title": "Decollo #1",
+          "duration_sec": 56,
+          "heading_deg": 3,
+          "speed_kt": 29.5
+        },
+        {
+          "file": "sicilia/2026-11-28_run_15.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "14:51",
+          "title": "Decollo #15",
+          "duration_sec": 56,
+          "heading_deg": 297,
+          "speed_kt": 48.2
+        },
+        {
+          "file": "sicilia/2026-11-28_run_14.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "14:16",
+          "title": "Decollo #14",
+          "duration_sec": 55,
+          "heading_deg": 291,
+          "speed_kt": 54.2
+        },
+        {
+          "file": "sicilia/2026-11-28_run_13.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "13:58",
+          "title": "Decollo #13",
+          "duration_sec": 65,
+          "heading_deg": 275,
+          "speed_kt": 56.7
+        },
+        {
+          "file": "sicilia/2026-11-28_run_12.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "13:40",
+          "title": "Decollo #12",
+          "duration_sec": 50,
+          "heading_deg": 286,
+          "speed_kt": 57.0
+        },
+        {
+          "file": "sicilia/2026-11-28_run_11.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "12:54",
+          "title": "Decollo #11",
+          "duration_sec": 59,
+          "heading_deg": 297,
+          "speed_kt": 58.1
+        },
+        {
+          "file": "sicilia/2026-11-28_run_10.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "12:35",
+          "title": "Decollo #10",
+          "duration_sec": 43,
+          "heading_deg": 285,
+          "speed_kt": 46.1
+        },
+        {
+          "file": "sicilia/2026-11-28_run_09.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "12:15",
+          "title": "Decollo #9",
+          "duration_sec": 43,
+          "heading_deg": 281,
+          "speed_kt": 48.0
+        },
+        {
+          "file": "sicilia/2026-11-28_run_08.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "11:29",
+          "title": "Decollo #8",
+          "duration_sec": 54,
+          "heading_deg": 286,
+          "speed_kt": 45.4
+        },
+        {
+          "file": "sicilia/2026-11-28_run_07.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "11:10",
+          "title": "Decollo #7",
+          "duration_sec": 43,
+          "heading_deg": 282,
+          "speed_kt": 54.1
+        },
+        {
+          "file": "sicilia/2026-11-28_run_06.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "10:52",
+          "title": "Decollo #6",
+          "duration_sec": 42,
+          "heading_deg": 282,
+          "speed_kt": 55.1
+        },
+        {
+          "file": "sicilia/2026-11-28_run_05.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "10:10",
+          "title": "Decollo #5",
+          "duration_sec": 62,
+          "heading_deg": 296,
+          "speed_kt": 50.8
+        },
+        {
+          "file": "sicilia/2026-11-28_run_04.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "09:51",
+          "title": "Decollo #4",
+          "duration_sec": 63,
+          "heading_deg": 288,
+          "speed_kt": 56.4
+        },
+        {
+          "file": "sicilia/2026-11-28_run_03.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "09:32",
+          "title": "Decollo #3",
+          "duration_sec": 55,
+          "heading_deg": 278,
+          "speed_kt": 57.8
+        },
+        {
+          "file": "sicilia/2026-11-28_run_02.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "08:52",
+          "title": "Decollo #2",
+          "duration_sec": 40,
+          "heading_deg": 285,
+          "speed_kt": 53.3
+        },
+        {
+          "file": "sicilia/2026-11-28_run_01.json",
+          "reg": "F-GMEL",
+          "date": "2026-11-28",
+          "time": "08:36",
+          "title": "Decollo #1",
+          "duration_sec": 70,
+          "heading_deg": 285,
+          "speed_kt": 53.1
+        },
         {
           "file": "sicilia/2026-10-29_run_12.json",
           "reg": "S5-CMA",
@@ -3630,5 +3960,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-03T11:58:20.562790+00:00"
+  "last_updated": "2026-12-03T12:30:27.000841+00:00"
 }

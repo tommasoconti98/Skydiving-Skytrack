@@ -1,0 +1,53 @@
+{
+  "dropzone_id": "sicilia",
+  "dropzone": "SkyDive Sicilia",
+  "reg": "F-GMEL",
+  "model": "Pilatus PC-6",
+  "date": "2026-11-28",
+  "time": "11:29",
+  "stats": {
+    "altitude_m": 3901,
+    "heading_deg": 286,
+    "ground_speed_kt": 45.4,
+    "separation_sec": 12.8,
+    "duration_sec": 54
+  },
+  "points": [
+    {
+      "lat": 37.031719,
+      "lon": 15.241535
+    },
+    {
+      "lat": 37.032631,
+      "lon": 15.239644
+    },
+    {
+      "lat": 37.033234,
+      "lon": 15.237914
+    },
+    {
+      "lat": 37.033516,
+      "lon": 15.236756
+    },
+    {
+      "lat": 37.034019,
+      "lon": 15.234756
+    },
+    {
+      "lat": 37.034298,
+      "lon": 15.233383
+    },
+    {
+      "lat": 37.034695,
+      "lon": 15.231661
+    },
+    {
+      "lat": 37.034985,
+      "lon": 15.229844
+    },
+    {
+      "lat": 37.035141,
+      "lon": 15.228073
+    }
+  ]
+}
