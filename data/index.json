@@ -3218,6 +3218,16 @@
       "center_lon": 13.030592,
       "runs": [
         {
+          "file": "fano/2026-12-03_run_01.json",
+          "reg": "9H-RVM",
+          "date": "2026-12-03",
+          "time": "09:13",
+          "title": "Decollo #1",
+          "duration_sec": 127,
+          "heading_deg": 49,
+          "speed_kt": 56.5
+        },
+        {
           "file": "fano/2026-12-02_run_04_2.json",
           "reg": "9H-RVM",
           "date": "2026-12-02",
@@ -3600,5 +3610,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-02T14:46:42.949832+00:00"
+  "last_updated": "2026-12-03T09:13:35.281952+00:00"
 }
