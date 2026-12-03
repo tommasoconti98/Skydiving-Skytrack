@@ -2,7 +2,7 @@
   {
     "id": "salerno",
     "name": "SkyDive Salerno",
-    "center_lat": 40.4720,
+    "center_lat": 40.472,
     "center_lon": 14.9608,
     "active_reg": "D-FGMG"
   },
@@ -10,7 +10,7 @@
     "id": "lucca",
     "name": "SkyDive Lucca",
     "center_lat": 43.8332,
-    "center_lon": 10.5800,
+    "center_lon": 10.58,
     "active_reg": "D-FSKY"
   },
   {
@@ -23,7 +23,7 @@
   {
     "id": "orbetello",
     "name": "SkyDive Costa D'Argento",
-    "center_lat": 42.4950,
+    "center_lat": 42.495,
     "center_lon": 11.2388,
     "active_reg": "OK-AFF"
   },
@@ -31,8 +31,8 @@
     "id": "sicilia",
     "name": "SkyDive Sicilia",
     "center_lat": 37.029638,
-    "center_lon": 15.244150,
-    "active_reg": "S5-CMA"
+    "center_lon": 15.24415,
+    "active_reg": "F-GMEL"
   },
   {
     "id": "sardegna",
@@ -59,7 +59,7 @@
     "id": "ravenna",
     "name": "SkyDive Pull Out Ravenna",
     "center_lat": 44.364059,
-    "center_lon": 12.222460,
+    "center_lon": 12.22246,
     "active_reg": "D-EEWY"
   },
   {
@@ -73,8 +73,7 @@
     "id": "maremma",
     "name": "Maremma Fly",
     "center_lat": 42.911919,
-    "center_lon": 10.817100,
+    "center_lon": 10.8171,
     "active_reg": "F-GHEN"
   }
 ]
-

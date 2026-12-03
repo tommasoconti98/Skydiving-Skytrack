@@ -57,6 +57,10 @@
   "D-EEWY": {
     "model": "Cessna C206",
     "photo": "https://cdn.jetphotos.com/full/5/535999_1788292834.jpg"
+  },
+  "F-GMEL": {
+    "model": "Pilatus PC-6",
+    "hex": "39308B",
+    "photo": "https://cdn.jetphotos.com/640/6/860371_1788799727.jpg"
   }
 }
-
