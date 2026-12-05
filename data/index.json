@@ -411,6 +411,16 @@
       "center_lon": 10.58,
       "runs": [
         {
+          "file": "lucca/2026-12-05_run_05.json",
+          "reg": "D-FSKY",
+          "date": "2026-12-05",
+          "time": "14:28",
+          "title": "Decollo #5",
+          "duration_sec": 69,
+          "heading_deg": 282,
+          "speed_kt": 69.3
+        },
+        {
           "file": "lucca/2026-12-05_run_04.json",
           "reg": "D-FSKY",
           "date": "2026-12-05",
@@ -4440,5 +4450,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-05T14:21:08.611056+00:00"
+  "last_updated": "2026-12-05T14:28:23.734433+00:00"
 }
