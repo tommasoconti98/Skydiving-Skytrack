@@ -523,21 +523,22 @@ def push_to_github(msg):
         print(f"Errore push GitHub: {e}")
 
 def fetch_unfiltered_adsb_by_hex(hex_list):
-    """Interroga la rete ADS-B comunitaria non filtrata (adsb.lol) per gli aerei con codice HEX."""
+    """Fallback secondario via opendata.adsb.fi per tutti i velivoli con HEX non rilevati da Flightradar24."""
     if not hex_list:
         return {}
     found = {}
     try:
         joined = ",".join(h.lower() for h in hex_list)
-        url = f"https://api.adsb.lol/v2/hex/{joined}"
+        url = f"https://opendata.adsb.fi/api/v2/icao/{joined}"
         r = requests.get(url, headers={"User-Agent": "SkyTrack/1.0"}, timeout=4)
-        if r.status_code == 200:
+        if r.status_code == 200 and r.text.strip().startswith("{"):
             for ac in r.json().get("ac", []):
                 h = str(ac.get("hex", "")).strip().upper()
                 lat, lon = ac.get("lat"), ac.get("lon")
                 alt_raw = ac.get("alt_baro")
                 if not h or lat is None or lon is None or alt_raw == "ground" or alt_raw is None:
                     continue
+                seen_val = float(ac.get("seen_pos") if ac.get("seen_pos") is not None else (ac.get("seen") or 0))
                 found[h] = {
                     "lat": float(lat),
                     "lon": float(lon),
@@ -545,7 +546,7 @@ def fetch_unfiltered_adsb_by_hex(hex_list):
                     "alt_ft": float(alt_raw),
                     "speed_kt": float(ac.get("gs") or 0),
                     "v_rate": float(ac.get("baro_rate") or ac.get("geom_rate") or 0),
-                    "seen": float(ac.get("seen") or 0)
+                    "seen": seen_val
                 }
     except Exception:
         pass
@@ -634,7 +635,7 @@ def main():
             except Exception:
                 pass
 
-        # 2. Fallback ADS-B non filtrato per velivoli con codice HEX non visti su FR24
+        # 2. Fallback ADS-B non filtrato (adsb.fi) per tutti i velivoli con HEX non visti su FR24
         missing_hexes = [
             h for h, reg in hex_to_reg.items()
             if not any(r == reg for (_, r) in seen_pairs_global)
