@@ -247,21 +247,21 @@ class AircraftDropzoneTracker:
         model_str = self.fleet.get(self.reg, {}).get("model", "").lower()
         if "c208" in model_str or "caravan" in model_str:
             self.min_alt_m = 2700
-            self.min_spd_kt = 50
+            self.min_spd_kt = 15
             self.max_spd_kt = 110
             self.dive_vs_fpm = -2200
             self.dive_combo_vs = -1600
             self.dive_combo_spd = 105
         elif "206" in model_str or "207" in model_str:
             self.min_alt_m = 2400
-            self.min_spd_kt = 45
+            self.min_spd_kt = 10
             self.max_spd_kt = 90
             self.dive_vs_fpm = -1600
             self.dive_combo_vs = -1300
             self.dive_combo_spd = 85
         else:
             self.min_alt_m = 2700
-            self.min_spd_kt = 45
+            self.min_spd_kt = 10
             self.max_spd_kt = 95
             self.dive_vs_fpm = -2400
             self.dive_combo_vs = -1800
