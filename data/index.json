@@ -4195,7 +4195,18 @@
       "photo": "https://cdn.jetphotos.com/full/6/1367265_1746306656.jpg",
       "center_lat": 44.598805,
       "center_lon": 11.656761,
-      "runs": []
+      "runs": [
+        {
+          "file": "molinella/2026-12-06_run_01.json",
+          "reg": "D-FBUZ",
+          "date": "2026-12-06",
+          "time": "15:09",
+          "title": "Decollo #1",
+          "duration_sec": 83,
+          "heading_deg": 30,
+          "speed_kt": 59.5
+        }
+      ]
     },
     {
       "id": "ravenna",
@@ -4860,5 +4871,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-06T14:59:50.823861+00:00"
+  "last_updated": "2026-12-06T15:09:15.006642+00:00"
 }
