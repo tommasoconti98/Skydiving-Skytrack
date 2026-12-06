@@ -107,13 +107,13 @@ def extract_runs_for_dz(points, dz, model_str):
 
     m_low = model_str.lower()
     if "c208" in m_low or "caravan" in m_low:
-        min_alt_m, min_spd_kt, max_spd_kt = 2700, 50, 110
+        min_alt_m, min_spd_kt, max_spd_kt = 2700, 15, 110
         dive_vs_fpm, dive_combo_vs, dive_combo_spd = -2200, -1600, 105
     elif "206" in m_low or "207" in m_low:
-        min_alt_m, min_spd_kt, max_spd_kt = 2400, 35, 90
+        min_alt_m, min_spd_kt, max_spd_kt = 2400, 10, 90
         dive_vs_fpm, dive_combo_vs, dive_combo_spd = -1600, -1300, 85
     else:
-        min_alt_m, min_spd_kt, max_spd_kt = 2700, 35, 95
+        min_alt_m, min_spd_kt, max_spd_kt = 2700, 10, 95
         dive_vs_fpm, dive_combo_vs, dive_combo_spd = -2400, -1800, 95
 
     clat, clon = dz["center_lat"], dz["center_lon"]
