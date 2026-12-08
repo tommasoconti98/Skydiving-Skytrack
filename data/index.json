@@ -3766,6 +3766,16 @@
       "center_lon": 10.665812,
       "runs": [
         {
+          "file": "reggioemilia/2026-12-08_run_03.json",
+          "reg": "D-FRED",
+          "date": "2026-12-08",
+          "time": "13:56",
+          "title": "Decollo #3",
+          "duration_sec": 57,
+          "heading_deg": 108,
+          "speed_kt": 93.1
+        },
+        {
           "file": "reggioemilia/2026-12-08_run_02.json",
           "reg": "D-FRED",
           "date": "2026-12-08",
@@ -5071,5 +5081,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-08T13:56:03.840888+00:00"
+  "last_updated": "2026-12-08T13:56:31.073292+00:00"
 }
