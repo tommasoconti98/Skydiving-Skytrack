@@ -1052,6 +1052,16 @@
       "center_lon": 12.7457,
       "runs": [
         {
+          "file": "nettuno/2026-12-12_run_02.json",
+          "reg": "S5-CMA",
+          "date": "2026-12-12",
+          "time": "11:59",
+          "title": "Decollo #2",
+          "duration_sec": 76,
+          "heading_deg": 303,
+          "speed_kt": 65.5
+        },
+        {
           "file": "nettuno/2026-12-12_run_01.json",
           "reg": "S5-CMA",
           "date": "2026-12-12",
@@ -5221,5 +5231,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-12T11:39:17.275035+00:00"
+  "last_updated": "2026-12-12T11:59:30.055954+00:00"
 }
