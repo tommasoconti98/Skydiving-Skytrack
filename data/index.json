@@ -4789,6 +4789,16 @@
       "center_lon": 13.030592,
       "runs": [
         {
+          "file": "fano/2026-12-12_run_08.json",
+          "reg": "9H-RVM",
+          "date": "2026-12-12",
+          "time": "14:51",
+          "title": "Decollo #8",
+          "duration_sec": 83,
+          "heading_deg": 58,
+          "speed_kt": 65.7
+        },
+        {
           "file": "fano/2026-12-12_run_07.json",
           "reg": "9H-RVM",
           "date": "2026-12-12",
@@ -5351,5 +5361,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-12T14:35:30.817091+00:00"
+  "last_updated": "2026-12-12T14:51:59.533847+00:00"
 }
