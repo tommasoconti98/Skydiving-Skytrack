@@ -4757,6 +4757,16 @@
       "center_lon": 11.656761,
       "runs": [
         {
+          "file": "molinella/2026-12-13_run_07.json",
+          "reg": "D-EEWY",
+          "date": "2026-12-13",
+          "time": "14:09",
+          "title": "Decollo #7",
+          "duration_sec": 76,
+          "heading_deg": 223,
+          "speed_kt": 72.5
+        },
+        {
           "file": "molinella/2026-12-13_run_06.json",
           "reg": "D-EEWY",
           "date": "2026-12-13",
@@ -5681,5 +5691,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-13T14:06:32.181580+00:00"
+  "last_updated": "2026-12-13T14:09:24.297196+00:00"
 }
