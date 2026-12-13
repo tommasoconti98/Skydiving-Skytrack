@@ -4640,12 +4640,22 @@
     {
       "id": "molinella",
       "name": "FlyGang Molinella",
-      "active_reg": "D-FBUZ",
-      "model": "Cessna Caravan C208",
-      "photo": "https://cdn.jetphotos.com/full/6/1367265_1746306656.jpg",
+      "active_reg": "D-EEWY",
+      "model": "Cessna C206",
+      "photo": "https://cdn.jetphotos.com/full/5/535999_1788292834.jpg",
       "center_lat": 44.598805,
       "center_lon": 11.656761,
       "runs": [
+        {
+          "file": "molinella/2026-12-13_run_01.json",
+          "reg": "D-EEWY",
+          "date": "2026-12-13",
+          "time": "10:38",
+          "title": "Decollo #1",
+          "duration_sec": 45,
+          "heading_deg": 222,
+          "speed_kt": 69.0
+        },
         {
           "file": "molinella/2026-12-06_run_01.json",
           "reg": "D-FBUZ",
@@ -5471,5 +5481,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-13T10:29:59.503544+00:00"
+  "last_updated": "2026-12-13T10:38:56.934184+00:00"
 }
