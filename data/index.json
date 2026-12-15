@@ -5729,7 +5729,27 @@
       "center_lat": 42.911919,
       "center_lon": 10.8171,
       "runs": []
+    },
+    {
+      "id": "arezzo",
+      "name": "SkyDive Arezzo",
+      "active_reg": "OO-FNG",
+      "model": "Cessna Caravan C208",
+      "photo": "https://cdn.jetphotos.com/full/5/2484059_1757270773.jpg",
+      "center_lat": 43.456201,
+      "center_lon": 11.846986,
+      "runs": []
+    },
+    {
+      "id": "flyroma",
+      "name": "Fly Roma",
+      "active_reg": "I-CAKE",
+      "model": "Pilatus PC-6",
+      "photo": "https://cdn.jetphotos.com/full/5/63153_1644160330.jpg",
+      "center_lat": 41.884309,
+      "center_lon": 12.714881,
+      "runs": []
     }
   ],
-  "last_updated": "2026-12-13T15:17:41.487349+00:00"
+  "last_updated": "2026-12-15T12:22:09.683333+00:00"
 }

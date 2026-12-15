@@ -63,5 +63,15 @@
     "model": "Pilatus PC-6",
     "hex": "39308B",
     "photo": "https://cdn.jetphotos.com/640/6/860371_1788799727.jpg"
+  },
+  "OO-FNG": {
+    "model": "Cessna Caravan C208",
+    "hex": "4499C7",
+    "photo": "https://cdn.jetphotos.com/full/5/2484059_1757270773.jpg"
+  },
+  "I-CAKE": {
+    "model": "Pilatus PC-6",
+    "hex": "3004D2",
+    "photo": "https://cdn.jetphotos.com/full/5/63153_1644160330.jpg"
   }
 }

@@ -75,5 +75,19 @@
     "center_lat": 42.911919,
     "center_lon": 10.8171,
     "active_reg": "F-GHEN"
+  },
+  {
+    "id": "arezzo",
+    "name": "SkyDive Arezzo",
+    "center_lat": 43.456201,
+    "center_lon": 11.846986,
+    "active_reg": "OO-FNG"
+  },
+  {
+    "id": "flyroma",
+    "name": "Fly Roma",
+    "center_lat": 41.884309,
+    "center_lon": 12.714881,
+    "active_reg": "I-CAKE"
   }
 ]
