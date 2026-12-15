@@ -4120,7 +4120,7 @@
       "id": "reggioemilia",
       "name": "BFU Paracadutismo Reggio Emilia",
       "active_reg": "D-FRED",
-      "model": "Caravan C208",
+      "model": "Cessna Caravan C-208",
       "photo": "https://cdn.jetphotos.com/full/5/83130_1508861738.jpg",
       "center_lat": 44.697781,
       "center_lon": 10.665812,
@@ -5734,7 +5734,7 @@
       "id": "arezzo",
       "name": "SkyDive Arezzo",
       "active_reg": "OO-FNG",
-      "model": "Cessna Caravan C208",
+      "model": "Cessna Grand Caravan C-208",
       "photo": "https://cdn.jetphotos.com/full/5/2484059_1757270773.jpg",
       "center_lat": 43.456201,
       "center_lon": 11.846986,
@@ -5751,5 +5751,5 @@
       "runs": []
     }
   ],
-  "last_updated": "2026-12-15T12:22:09.683333+00:00"
+  "last_updated": "2026-12-15T12:26:16.168697+00:00"
 }
