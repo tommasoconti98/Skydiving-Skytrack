@@ -43,7 +43,7 @@
       font-size: 10px; font-weight: 900; background: #00e5ff; color: #080808;
       padding: 2px 6px; border-radius: 5px; letter-spacing: 0.6px;
     }
-    .fleet-subtitle { font-size: 12px; color: #888; margin-top: 3px; font-weight: 500; }
+    .fleet-subtitle { font-size: 12px; color: #888; margin-top: 4px; font-weight: 500; }
 
     .tg-bot-btn {
       width: 42px; height: 42px; border-radius: 50%;
@@ -102,54 +102,54 @@
     }
 
     .fleet-grid {
-      padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 10px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
       max-width: 650px; margin: 0 auto; width: 100%;
     }
     .fleet-card {
       background: #141414; border: 1px solid #282828; border-radius: 12px;
-      padding: 13px 14px; display: flex; justify-content: space-between; align-items: center;
+      padding: 16px; display: flex; justify-content: space-between; align-items: center;
       cursor: pointer; transition: all 0.15s ease;
     }
     .fleet-card:hover {
-      background: #1c1c1c; border-color: #ffcc00; transform: translateY(-1px);
+      background: #1c1c1c; border-color: #ffcc00; transform: translateY(-2px);
     }
     .fleet-card.is-live {
       border-color: rgba(0, 255, 102, 0.35);
     }
-    .card-left { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+    .card-left { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
     .card-title-row {
-      display: flex; align-items: center; gap: 6px; min-width: 0;
+      display: flex; align-items: flex-start; gap: 7px; min-width: 0;
     }
     .card-dz-title {
-      font-size: 18px; font-weight: 900; color: #00e5ff; letter-spacing: 0.3px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 20px; font-weight: 900; color: #00e5ff; letter-spacing: 0.5px;
+      line-height: 1.2; word-break: break-word;
     }
     .live-dot {
       width: 9px; height: 9px; border-radius: 50%; background: #00ff66;
-      box-shadow: 0 0 8px #00ff66; flex-shrink: 0;
+      box-shadow: 0 0 8px #00ff66; flex-shrink: 0; margin-top: 7px;
     }
-    .card-reg-sub { font-size: 13px; font-weight: 700; color: #ffffff; }
-    .card-model { font-size: 11px; color: #777; }
+    .card-reg-sub { font-size: 14px; font-weight: 700; color: #ffffff; margin-top: 2px; }
+    .card-model { font-size: 12px; color: #777; }
     .card-today-stats {
       font-size: 11px; font-weight: 700; color: #00ff66; margin-top: 2px;
     }
 
     .card-right {
-      display: flex; align-items: center; gap: 10px; margin-left: 10px; flex-shrink: 0;
+      display: flex; align-items: center; gap: 12px; margin-left: 12px; flex-shrink: 0;
     }
     .fav-btn {
-      background: none; border: none; font-size: 19px; cursor: pointer;
+      background: none; border: none; font-size: 20px; cursor: pointer;
       color: #444; padding: 4px; line-height: 1; transition: transform 0.15s ease, color 0.15s ease;
     }
     .fav-btn:hover { transform: scale(1.15); color: #888; }
     .fav-btn.is-fav { color: #ffcc00; }
 
     .card-thumb {
-      width: 60px; height: 42px; border-radius: 8px; overflow: hidden;
+      width: 64px; height: 44px; border-radius: 8px; overflow: hidden;
       background: #111; border: 1px solid #333; flex-shrink: 0;
     }
     .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .card-arrow { font-size: 20px; color: #444; font-weight: 700; }
+    .card-arrow { font-size: 22px; color: #444; font-weight: 700; }
     .fleet-card:hover .card-arrow { color: #ffcc00; }
 
     .empty-state {
@@ -158,7 +158,7 @@
     }
 
     .fleet-footer {
-      max-width: 650px; margin: 24px auto 36px; padding: 18px 16px 24px;
+      max-width: 650px; margin: 28px auto 36px; padding: 18px 16px 24px;
       width: 100%; border-top: 1px solid #1c1c1c; text-align: center;
       display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
@@ -524,9 +524,9 @@
       document.getElementById('chip-live').innerText = `🟢 Attive Oggi (${liveCount})`;
       document.getElementById('chip-fav').innerText = `★ Preferite (${favs.length})`;
 
+      // Ordinamento: 1. Attive Oggi, 2. Alfabetico puro per nome dropzone (i preferiti non alterano l'ordine)
       items.sort((a, b) => {
         if (a.isLiveToday !== b.isLiveToday) return a.isLiveToday ? -1 : 1;
-        if (a.isFav !== b.isFav) return a.isFav ? -1 : 1;
         return a.dz.name.localeCompare(b.dz.name, 'it');
       });
 
@@ -553,7 +553,8 @@
               ${isLiveToday ? '<span class="live-dot" title="Attività registrata oggi"></span>' : ''}
               <div class="card-dz-title">${dz.name}</div>
             </div>
-            <div class="card-reg-sub">${activeReg} <span class="card-model">• ${model}</span></div>
+            <div class="card-reg-sub">${activeReg}</div>
+            <div class="card-model">${model}</div>
             ${isLiveToday ? `<div class="card-today-stats">${todayRunsCount} ${todayRunsCount === 1 ? 'decollo' : 'decolli'} oggi • Ultimo: ${lastLocalTime}</div>` : ''}
           </div>
           <div class="card-right">
