@@ -67,7 +67,7 @@
     "name": "SkyDive Fano",
     "center_lat": 43.826631,
     "center_lon": 13.030592,
-    "active_reg": "9H-RVM"
+    "active_reg": "S5-CMA"
   },
   {
     "id": "maremma",
@@ -88,6 +88,6 @@
     "name": "Fly Roma",
     "center_lat": 41.884309,
     "center_lon": 12.714881,
-    "active_reg": "I-CAKE"
+    "active_reg": "S5-CMA"
   }
 ]

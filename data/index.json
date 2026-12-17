@@ -5743,13 +5743,24 @@
     {
       "id": "flyroma",
       "name": "Fly Roma",
-      "active_reg": "I-CAKE",
+      "active_reg": "S5-CMA",
       "model": "Pilatus PC-6",
-      "photo": "https://cdn.jetphotos.com/full/5/63153_1644160330.jpg",
+      "photo": "https://cdn.jetphotos.com/full/6/1449343_1779709735.jpg",
       "center_lat": 41.884309,
       "center_lon": 12.714881,
-      "runs": []
+      "runs": [
+        {
+          "file": "flyroma/2026-12-17_run_01.json",
+          "reg": "S5-CMA",
+          "date": "2026-12-17",
+          "time": "08:59",
+          "title": "Decollo #1",
+          "duration_sec": 47,
+          "heading_deg": 276,
+          "speed_kt": 77.4
+        }
+      ]
     }
   ],
-  "last_updated": "2026-12-15T12:26:16.168697+00:00"
+  "last_updated": "2026-12-17T08:59:39.665147+00:00"
 }
