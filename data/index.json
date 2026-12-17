@@ -5750,6 +5750,16 @@
       "center_lon": 12.714881,
       "runs": [
         {
+          "file": "flyroma/2026-12-17_run_07.json",
+          "reg": "S5-CMA",
+          "date": "2026-12-17",
+          "time": "13:13",
+          "title": "Decollo #7",
+          "duration_sec": 39,
+          "heading_deg": 271,
+          "speed_kt": 75.7
+        },
+        {
           "file": "flyroma/2026-12-17_run_06.json",
           "reg": "S5-CMA",
           "date": "2026-12-17",
@@ -5812,5 +5822,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-17T12:51:00.335131+00:00"
+  "last_updated": "2026-12-17T13:13:14.476970+00:00"
 }
