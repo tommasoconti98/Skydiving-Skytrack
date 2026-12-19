@@ -5059,11 +5059,21 @@
       "center_lon": 13.030592,
       "runs": [
         {
-          "file": "fano/2026-12-19_run_03.json",
+          "file": "fano/2026-12-19_run_03_2.json",
+          "reg": "9H-RVM",
+          "date": "2026-12-19",
+          "time": "13:52",
+          "title": "Decollo #3_2",
+          "duration_sec": 47,
+          "heading_deg": 205,
+          "speed_kt": 55.9
+        },
+        {
+          "file": "fano/2026-12-19_run_03_1.json",
           "reg": "9H-RVM",
           "date": "2026-12-19",
           "time": "13:48",
-          "title": "Decollo #3",
+          "title": "Decollo #3_1",
           "duration_sec": 55,
           "heading_deg": 231,
           "speed_kt": 52.2
@@ -5882,5 +5892,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-19T13:48:13.404866+00:00"
+  "last_updated": "2026-12-19T13:52:00.915170+00:00"
 }
