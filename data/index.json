@@ -3475,6 +3475,16 @@
       "center_lon": 9.140178,
       "runs": [
         {
+          "file": "sardegna/2026-12-26_run_01.json",
+          "reg": "OK-LON",
+          "date": "2026-12-26",
+          "time": "11:11",
+          "title": "Decollo #1",
+          "duration_sec": 72,
+          "heading_deg": 60,
+          "speed_kt": 43.6
+        },
+        {
           "file": "sardegna/2026-12-13_run_02.json",
           "reg": "OK-LON",
           "date": "2026-12-13",
@@ -5922,5 +5932,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-19T15:08:19.256770+00:00"
+  "last_updated": "2026-12-26T11:11:05.202464+00:00"
 }
