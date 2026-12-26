@@ -5838,7 +5838,18 @@
       "photo": "https://cdn.jetphotos.com/full/5/2484059_1757270773.jpg",
       "center_lat": 43.456201,
       "center_lon": 11.846986,
-      "runs": []
+      "runs": [
+        {
+          "file": "arezzo/2026-12-26_run_01.json",
+          "reg": "OO-FNG",
+          "date": "2026-12-26",
+          "time": "13:18",
+          "title": "Decollo #1",
+          "duration_sec": 39,
+          "heading_deg": 329,
+          "speed_kt": 55.5
+        }
+      ]
     },
     {
       "id": "flyroma",
@@ -5942,5 +5953,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-26T12:06:03.653265+00:00"
+  "last_updated": "2026-12-26T13:18:12.132338+00:00"
 }
