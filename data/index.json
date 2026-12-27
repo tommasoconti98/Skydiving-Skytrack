@@ -10,6 +10,16 @@
       "center_lon": 14.9608,
       "runs": [
         {
+          "file": "salerno/2026-12-27_run_01.json",
+          "reg": "D-FGMG",
+          "date": "2026-12-27",
+          "time": "09:26",
+          "title": "Decollo #1",
+          "duration_sec": 111,
+          "heading_deg": 37,
+          "speed_kt": 47.2
+        },
+        {
           "file": "salerno/2026-12-13_run_09.json",
           "reg": "D-FGMG",
           "date": "2026-12-13",
@@ -5983,5 +5993,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-27T09:10:08.809064+00:00"
+  "last_updated": "2026-12-27T09:26:09.164192+00:00"
 }
