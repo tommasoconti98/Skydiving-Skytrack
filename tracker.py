@@ -522,34 +522,55 @@ def push_to_github(msg):
     except Exception as e:
         print(f"Errore push GitHub: {e}")
 
+_adsb_last_call = 0
+_adsb_backoff = {}
+
 def fetch_unfiltered_adsb_by_hex(hex_list):
-    """Fallback secondario via opendata.adsb.fi per tutti i velivoli con HEX non rilevati da Flightradar24."""
+    """Fallback a cascata: adsb.fi -> airplanes.live -> adsb.lol (polling ogni 6s)."""
+    global _adsb_last_call, _adsb_backoff
     if not hex_list:
         return {}
+    now = time.time()
+    if (now - _adsb_last_call) < 6:
+        return {}
+    _adsb_last_call = now
+
+    joined = ",".join(h.lower() for h in hex_list)
+    providers = [
+        ("adsb.fi", f"https://opendata.adsb.fi/api/v2/icao/{joined}"),
+        ("adsb.lol", f"https://api.adsb.lol/v2/hex/{joined}"),
+    ]
+
     found = {}
-    try:
-        joined = ",".join(h.lower() for h in hex_list)
-        url = f"https://opendata.adsb.fi/api/v2/icao/{joined}"
-        r = requests.get(url, headers={"User-Agent": "SkyTrack/1.0"}, timeout=4)
-        if r.status_code == 200 and r.text.strip().startswith("{"):
-            for ac in r.json().get("ac", []):
-                h = str(ac.get("hex", "")).strip().upper()
-                lat, lon = ac.get("lat"), ac.get("lon")
-                alt_raw = ac.get("alt_baro")
-                if not h or lat is None or lon is None or alt_raw == "ground" or alt_raw is None:
-                    continue
-                seen_val = float(ac.get("seen_pos") if ac.get("seen_pos") is not None else (ac.get("seen") or 0))
-                found[h] = {
-                    "lat": float(lat),
-                    "lon": float(lon),
-                    "track": float(ac.get("track") or 0),
-                    "alt_ft": float(alt_raw),
-                    "speed_kt": float(ac.get("gs") or 0),
-                    "v_rate": float(ac.get("baro_rate") or ac.get("geom_rate") or 0),
-                    "seen": seen_val
-                }
-    except Exception:
-        pass
+    for name, url in providers:
+        if now < _adsb_backoff.get(name, 0):
+            continue
+        try:
+            r = requests.get(url, headers={"User-Agent": "SkyTrack/1.0"}, timeout=4)
+            if r.status_code == 429:
+                _adsb_backoff[name] = now + 60
+                print(f"⚠️ {name} rate limit (429): pausa 60s, passo al prossimo provider.")
+                continue
+            if r.status_code == 200 and r.text.strip().startswith("{"):
+                for ac in r.json().get("ac", []):
+                    h = str(ac.get("hex", "")).strip().upper()
+                    lat, lon = ac.get("lat"), ac.get("lon")
+                    alt_raw = ac.get("alt_baro")
+                    if not h or lat is None or lon is None or alt_raw == "ground" or alt_raw is None:
+                        continue
+                    seen_val = float(ac.get("seen_pos") if ac.get("seen_pos") is not None else (ac.get("seen") or 0))
+                    found[h] = {
+                        "lat": float(lat),
+                        "lon": float(lon),
+                        "track": float(ac.get("track") or 0),
+                        "alt_ft": float(alt_raw),
+                        "speed_kt": float(ac.get("gs") or 0),
+                        "v_rate": float(ac.get("baro_rate") or ac.get("geom_rate") or 0),
+                        "seen": seen_val
+                    }
+                return found
+        except Exception:
+            continue
     return found
 
 def main():
