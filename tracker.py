@@ -524,14 +524,16 @@ def push_to_github(msg):
 
 _adsb_last_call = 0
 _adsb_backoff = {}
+_adsb_active_until = 0
 
 def fetch_unfiltered_adsb_by_hex(hex_list):
-    """Fallback a cascata: adsb.fi -> airplanes.live -> adsb.lol (polling ogni 6s)."""
-    global _adsb_last_call, _adsb_backoff
+    """Fallback adattivo (20s idle / 6s in volo): adsb.fi -> adsb.lol."""
+    global _adsb_last_call, _adsb_backoff, _adsb_active_until
     if not hex_list:
         return {}
     now = time.time()
-    if (now - _adsb_last_call) < 6:
+    interval = 6 if now < _adsb_active_until else 20
+    if (now - _adsb_last_call) < interval:
         return {}
     _adsb_last_call = now
 
@@ -548,8 +550,8 @@ def fetch_unfiltered_adsb_by_hex(hex_list):
         try:
             r = requests.get(url, headers={"User-Agent": "SkyTrack/1.0"}, timeout=4)
             if r.status_code == 429:
-                _adsb_backoff[name] = now + 60
-                print(f"⚠️ {name} rate limit (429): pausa 60s, passo al prossimo provider.")
+                _adsb_backoff[name] = now + 90
+                print(f"⚠️ {name} rate limit (429): pausa 90s, passo al prossimo provider.")
                 continue
             if r.status_code == 200 and r.text.strip().startswith("{"):
                 for ac in r.json().get("ac", []):
@@ -568,6 +570,8 @@ def fetch_unfiltered_adsb_by_hex(hex_list):
                         "v_rate": float(ac.get("baro_rate") or ac.get("geom_rate") or 0),
                         "seen": seen_val
                     }
+                if found:
+                    _adsb_active_until = now + 120
                 return found
         except Exception:
             continue
