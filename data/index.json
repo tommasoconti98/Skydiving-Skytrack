@@ -2924,6 +2924,16 @@
       "center_lon": 15.24415,
       "runs": [
         {
+          "file": "sicilia/2026-12-29_run_05.json",
+          "reg": "F-GMEL",
+          "date": "2026-12-29",
+          "time": "10:27",
+          "title": "Decollo #5",
+          "duration_sec": 39,
+          "heading_deg": 32,
+          "speed_kt": 57.5
+        },
+        {
           "file": "sicilia/2026-12-29_run_04.json",
           "reg": "F-GMEL",
           "date": "2026-12-29",
@@ -6873,5 +6883,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-29T10:13:33.743933+00:00"
+  "last_updated": "2026-12-29T10:27:24.705006+00:00"
 }
