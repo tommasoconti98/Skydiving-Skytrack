@@ -6310,6 +6310,16 @@
       "center_lon": 11.846986,
       "runs": [
         {
+          "file": "arezzo/2026-12-29_run_02.json",
+          "reg": "OO-FNG",
+          "date": "2026-12-29",
+          "time": "08:33",
+          "title": "Decollo #2",
+          "duration_sec": 78,
+          "heading_deg": 300,
+          "speed_kt": 82.4
+        },
+        {
           "file": "arezzo/2026-12-29_run_01.json",
           "reg": "OO-FNG",
           "date": "2026-12-29",
@@ -6743,5 +6753,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-29T08:13:26.220504+00:00"
+  "last_updated": "2026-12-29T08:33:44.733686+00:00"
 }
