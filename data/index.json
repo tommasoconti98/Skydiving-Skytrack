@@ -4225,11 +4225,21 @@
       "center_lon": 9.140178,
       "runs": [
         {
-          "file": "sardegna/2026-12-30_run_01.json",
+          "file": "sardegna/2026-12-30_run_01_2.json",
+          "reg": "OK-LON",
+          "date": "2026-12-30",
+          "time": "10:29",
+          "title": "Decollo #1_2",
+          "duration_sec": 31,
+          "heading_deg": 291,
+          "speed_kt": 74.6
+        },
+        {
+          "file": "sardegna/2026-12-30_run_01_1.json",
           "reg": "OK-LON",
           "date": "2026-12-30",
           "time": "10:26",
-          "title": "Decollo #1",
+          "title": "Decollo #1_1",
           "duration_sec": 39,
           "heading_deg": 238,
           "speed_kt": 74.2
@@ -7453,5 +7463,5 @@
       ]
     }
   ],
-  "last_updated": "2026-12-30T10:26:32.955016+00:00"
+  "last_updated": "2026-12-30T10:29:16.431738+00:00"
 }
