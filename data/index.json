@@ -3104,6 +3104,16 @@
       "center_lon": 15.24415,
       "runs": [
         {
+          "file": "sicilia/2027-01-02_run_03.json",
+          "reg": "F-GMEL",
+          "date": "2027-01-02",
+          "time": "08:50",
+          "title": "Decollo #3",
+          "duration_sec": 55,
+          "heading_deg": 261,
+          "speed_kt": 49.5
+        },
+        {
           "file": "sicilia/2027-01-02_run_02.json",
           "reg": "F-GMEL",
           "date": "2027-01-02",
@@ -8123,5 +8133,5 @@
       ]
     }
   ],
-  "last_updated": "2027-01-02T08:32:33.886140+00:00"
+  "last_updated": "2027-01-02T08:50:39.167499+00:00"
 }
